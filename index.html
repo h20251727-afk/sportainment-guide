@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스포테인먼트 콘텐츠 수강 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 구성: 왼쪽에 섹션 제목, 오른쪽에 본문. 맨 위에는 경기장 전광판처럼 수강 조건을 한 줄로 보여 준다. */
+  --paper:#F2F4F8;
+  --surface:#FFFFFF;
+  --ink:#12161F;
+  --muted:#586072;
+  --line:#D3D9E4;
+  --blue:#2547F0;
+  --blue-soft:#E3E8FF;
+  --red:#C8341F;
+  --red-soft:#FCE6E2;
+  --lime:#D2F03C;
+  --grey:#AEB6C6;
+  --on-solid:#FFFFFF;
+  --board:#0B1020;
+  --board-ink:#F2F4F8;
+  --board-num:#D2F03C;
+  --display:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1219;--surface:#171B26;--ink:#EDF0F6;--muted:#9EA7B9;--line:#2B3243;
+    --blue:#8FA2FF;--blue-soft:#1E2646;--red:#FF8A77;--red-soft:#3A1F1B;--lime:#D2F03C;--grey:#4A5266;
+    --on-solid:#0F1219;--board:#1A2033;--board-ink:#EDF0F6;--board-num:#D2F03C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1219;--surface:#171B26;--ink:#EDF0F6;--muted:#9EA7B9;--line:#2B3243;
+  --blue:#8FA2FF;--blue-soft:#1E2646;--red:#FF8A77;--red-soft:#3A1F1B;--lime:#D2F03C;--grey:#4A5266;
+  --on-solid:#0F1219;--board:#1A2033;--board-ink:#EDF0F6;--board-num:#D2F03C;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* 상단 내비게이션 */
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:52px}
+.brand{font-family:var(--display);font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:4px;overflow-x:auto;min-width:0;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{padding:6px 10px;color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;white-space:nowrap;border-radius:4px}
+.top nav a:hover{color:var(--ink);background:var(--line)}
+@media (max-width:640px){.brand{display:none}}
+
+/* 첫 화면 */
+.hero{padding:56px 0 48px}
+.who{display:block;text-align:right;font-family:var(--display);font-size:1.1rem;line-height:1.4;color:var(--ink);margin:-28px 0 20px}
+@media (max-width:560px){.who{font-size:1rem;margin:-36px 0 20px}}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.lede{max-width:34em;margin-top:20px;font-size:1.15rem;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:36px;background:rgba(255,255,255,.16);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.board .cell{background:var(--board);color:var(--board-ink);padding:18px 20px 20px}
+.board dt{font-size:.85rem;opacity:.75}
+.board .val{font-family:var(--display);font-size:2.2rem;line-height:1.25;color:var(--board-num);margin-top:2px}
+.board .note{font-size:.88rem;line-height:1.5;opacity:.85;margin-top:2px}
+@media (max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin-top:28px}
+.facts dt{font-size:.85rem;color:var(--muted)}
+.facts dd{font-weight:500}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.basis{margin-top:24px;font-size:.88rem;color:var(--muted);max-width:44em}
+
+/* 본문 블록 */
+.block{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:24px 56px;padding:56px 0;border-top:1px solid var(--line)}
+.block>header{align-self:start}
+.block>header h2{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.25;text-wrap:balance}
+.block>header p{margin-top:10px;font-size:.9rem;line-height:1.6;color:var(--muted)}
+@media (min-width:781px){.block>header{position:sticky;top:76px}}
+@media (max-width:780px){.block{grid-template-columns:minmax(0,1fr);padding:40px 0}}
+.body{display:flex;flex-direction:column;gap:28px;min-width:0}
+.body p{max-width:36em}
+h3{font-size:1.15rem;line-height:1.4;font-weight:700}
+.pull{font-family:var(--display);font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.4;max-width:24em;text-wrap:balance}
+mark{background:linear-gradient(transparent 55%,var(--lime) 55%);color:inherit;padding:0 2px;white-space:nowrap}
+
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.trio h3{margin-bottom:6px}
+.trio p{font-size:.95rem;color:var(--muted)}
+@media (max-width:780px){.trio{grid-template-columns:minmax(0,1fr)}}
+
+.can{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}
+.can>div{padding:20px;border-left:1px solid var(--line)}
+.can>div:first-child{border-left:0}
+.can h3{font-family:var(--display);font-weight:400;font-size:1.25rem;margin-bottom:10px}
+.can li{font-size:.95rem;line-height:1.6;padding:8px 0;border-top:1px solid var(--line)}
+.can li:first-child{border-top:0}
+.eval{display:block;margin-top:2px;font-size:.8rem;color:var(--blue);font-weight:500}
+@media (max-width:780px){.can{grid-template-columns:minmax(0,1fr)}.can>div{border-left:0;border-top:1px solid var(--line)}.can>div:first-child{border-top:0}}
+
+/* 자주 묻는 질문 */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 0;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--display);font-size:1.4rem;line-height:1.2;color:var(--blue);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq .ans{padding:0 0 20px;max-width:36em;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+.faq .ans strong{color:var(--ink);font-weight:500}
+.callout{border-left:6px solid var(--lime);background:var(--surface);padding:18px 20px;border-radius:0 6px 6px 0}
+.callout h3{margin-bottom:8px}
+.callout li{padding:3px 0 3px 1.1em;position:relative;font-size:.95rem}
+.callout li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--muted)}
+
+/* 성적 */
+.bar{display:flex;height:44px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar span{display:block;min-width:0}
+.seg-att{background:var(--grey)}
+.seg-hw{background:var(--red)}
+.seg-mid{background:var(--blue)}
+.seg-fin{background:var(--blue);opacity:.55}
+.seg-par{background:var(--lime)}
+.parts{display:grid;gap:0;border-top:1px solid var(--line)}
+.part{display:grid;grid-template-columns:1rem minmax(0,1fr);gap:2px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.sw{width:.9rem;height:.9rem;border-radius:2px;grid-column:1;grid-row:1}
+.part .name{grid-column:2;grid-row:1;display:flex;align-items:baseline;gap:10px;font-weight:700}
+.part .pct{font-family:var(--display);font-weight:400;font-size:1.4rem;line-height:1.3}
+.part p{grid-column:2;grid-row:2;font-size:.93rem;color:var(--muted);max-width:none}
+
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px}
+.calc h3{margin-bottom:4px}
+.calc .hint{font-size:.9rem;color:var(--muted)}
+.rows{display:grid;gap:14px;margin-top:18px}
+.row{display:grid;grid-template-columns:4.2rem minmax(0,1fr) 7.2rem;gap:12px;align-items:center}
+.row label{font-weight:500}
+.row input[type=range]{width:100%;accent-color:var(--blue);min-width:0}
+.row output{font-variant-numeric:tabular-nums;font-size:.9rem;text-align:right;color:var(--muted)}
+.row output b{color:var(--ink);font-weight:700}
+.total{display:flex;align-items:baseline;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.total .num{font-family:var(--display);font-size:3rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.total .of{color:var(--muted)}
+@media (max-width:560px){.row{grid-template-columns:3.4rem minmax(0,1fr)}.row output{grid-column:1/-1;text-align:left}}
+
+/* 주차별 일정 */
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:2px;vertical-align:-2px;margin-right:6px}
+.i-due{background:var(--red)}
+.i-eval{background:var(--blue)}
+.i-both{background:var(--red);box-shadow:inset 0 -5px 0 var(--blue)}
+.i-none{background:transparent;border:1px solid var(--grey)}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+.strip li{height:2.7rem;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums;border:1px solid var(--grey);color:var(--muted)}
+.strip .s-due{background:var(--red);border-color:var(--red);color:var(--on-solid)}
+.strip .s-eval{background:var(--blue);border-color:var(--blue);color:var(--on-solid)}
+.strip .s-both{background:var(--red);border-color:var(--red);color:var(--on-solid);box-shadow:inset 0 -8px 0 var(--blue);padding-bottom:8px}
+@media (max-width:640px){.strip{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.fact-line{font-weight:500}
+
+.phase{display:flex;flex-direction:column;gap:0}
+.phase>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:10px 0;border-bottom:2px solid var(--ink)}
+.phase>h3 span{font-size:.85rem;font-weight:500;color:var(--muted)}
+.wk{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:0 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.wk-n{font-family:var(--display);font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.wk-n small{font-family:var(--body);font-size:.8rem;color:var(--muted);margin-left:2px}
+.wk-n.text{font-size:1.3rem;padding-top:6px}
+.wk h4{font-size:1.02rem;line-height:1.5}
+.wk p{font-size:.93rem;color:var(--muted);max-width:38em}
+.wk .meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:8px;font-size:.88rem}
+.how{color:var(--muted)}
+.tag{display:inline-block;padding:1px 9px;border-radius:3px;font-weight:500;font-size:.85rem;line-height:1.6}
+.tag.due{background:var(--red-soft);color:var(--red)}
+.tag.eval{background:var(--blue-soft);color:var(--blue)}
+
+/* 팀 프로젝트 */
+.ask{display:flex;flex-direction:column;gap:10px}
+.ask li{padding:12px 16px;background:var(--surface);border-left:6px solid var(--blue);border-radius:0 6px 6px 0;font-weight:500}
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.track{padding:14px 16px 18px;border-top:4px solid var(--blue);background:var(--surface)}
+.track b{display:block;font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1.1;color:var(--blue)}
+.track span{font-weight:500;line-height:1.5;display:block;margin-top:4px}
+@media (max-width:780px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps{border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps b{font-family:var(--display);font-weight:400;font-size:1.15rem}
+@media (max-width:560px){.steps li{grid-template-columns:minmax(0,1fr);gap:0}}
+
+/* 준비 */
+.check{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.check li{border-bottom:1px solid var(--line)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.check input{width:1.2rem;height:1.2rem;margin-top:.3rem;accent-color:var(--blue);flex:none}
+.check input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--grey)}
+.progress{font-size:.9rem;color:var(--muted)}
+.plain li{padding:6px 0 6px 1.1em;position:relative}
+.plain li::before{content:"";position:absolute;left:0;top:1em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.books li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.books{border-top:1px solid var(--line)}
+.books em{font-style:normal;color:var(--muted)}
+
+/* 문의 */
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.contact dt{font-size:.85rem;color:var(--muted)}
+.contact dd{font-weight:500;overflow-wrap:anywhere}
+@media (max-width:560px){.contact{grid-template-columns:minmax(0,1fr)}}
+.support{border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.support summary{cursor:pointer;padding:14px 18px;font-weight:500}
+.support div{padding:0 18px 18px;display:flex;flex-direction:column;gap:8px;font-size:.93rem;color:var(--muted)}
+.support strong{color:var(--ink);font-weight:500}
+footer{border-top:1px solid var(--line);padding:28px 0 56px;font-size:.88rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">스포테인먼트 콘텐츠</a>
+    <nav aria-label="페이지 안내">
+      <a href="#about">수업 소개</a>
+      <a href="#faq">궁금한 것</a>
+      <a href="#grading">성적</a>
+      <a href="#weeks">주차별 일정</a>
+      <a href="#project">팀 프로젝트</a>
+      <a href="#prep">준비</a>
+      <a href="#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero" id="top">
+    <p class="who">20251727 디지털인문예술전공 정현욱</p>
+    <h1>게임과 스포테인먼트 콘텐츠<br>수강 가이드</h1>
+    <p class="lede">수강신청 전에 1~2학년이 궁금해할 만한 내용을 수업계획서에서 골라 쉬운 말로 풀었습니다.</p>
+
+    <dl class="board" aria-label="수강 조건 요약">
+      <div class="cell"><dt>학년 제한</dt><dd class="val">없음</dd><dd class="note">2~4학년 권장</dd></div>
+      <div class="cell"><dt>선수학습</dt><dd class="val">없음</dd><dd class="note">인터넷과 문서 작성 정도면 충분</dd></div>
+      <div class="cell"><dt>성적 평가</dt><dd class="val">절대평가</dd><dd class="note">과제 40%, 중간 30%, 기말 20%</dd></div>
+      <div class="cell"><dt>수업 방식</dt><dd class="val">팀 프로젝트</dd><dd class="note">원격을 병행하는 블렌디드</dd></div>
+    </dl>
+
+    <dl class="facts">
+      <div><dt>교과목 번호와 분반</dt><dd>713038/01</dd></div>
+      <div><dt>시간</dt><dd>화C, 목C</dd></div>
+      <div><dt>강의실</dt><dd>7105</dd></div>
+      <div><dt>이수구분</dt><dd>전공선택(전선)</dd></div>
+      <div><dt>학점</dt><dd>3학점(수업 3, 실습 0)</dd></div>
+      <div><dt>담당교수</dt><dd>한수미 교수, 미래융합스쿨</dd></div>
+    </dl>
+    <p class="basis">2026학년도 2학기 수업계획서(2026-07-20 출력본)를 기준으로 했습니다. 수업계획서에는 일정과 내용이 개강 후 수강자의 수준과 교수자의 판단에 따라 바뀔 수 있다고 적혀 있습니다.</p>
+  </section>
+
+  <section class="block" id="about">
+    <header>
+      <h2>수업 소개</h2>
+      <p>무엇을 배우고, 끝나면 무엇을 할 수 있는지</p>
+    </header>
+    <div class="body">
+      <p class="pull">게임과 스포츠를 ‘개발’이 아니라 <mark>‘기획·문화·콘텐츠’</mark>의 관점에서 다루는 수업입니다.</p>
+      <p>게임은 스트리밍, IP 확장, 인터랙티브 내러티브로, 스포츠는 e스포츠, 선수 크리에이터, 팬 인게이지먼트로 커지고 있습니다. 겉모습은 달라도 실시간(Live), 참여와 상호작용(Interaction), 팬덤(Fandom)이라는 같은 뿌리를 가졌고, e스포츠가 두 영역이 만나는 지점이라고 수업계획서는 설명합니다.</p>
+
+      <div class="trio">
+        <div>
+          <h3>읽고 분석하기</h3>
+          <p>라이브, 인터랙션, 팬덤의 틀로 게임과 스포츠 콘텐츠를 읽고, 게임 비평 에세이와 분석 보고서로 정리합니다.</p>
+        </div>
+        <div>
+          <h3>기획하기</h3>
+          <p>게임 기획서(GDD), 분기형 스토리, 플레이어 경험, 게이미피케이션 기획서를 씁니다. 토스, 카카오뱅크, 당근, 삼성헬스 같은 실제 앱을 뜯어보며 배웁니다.</p>
+        </div>
+        <div>
+          <h3>만들어 보기</h3>
+          <p>직접 코드를 쓰는 대신 AI 보조 제작(바이브 코딩)과 노코드 도구로 작동하는 프로토타입을 만들고, 최종 결과물은 포트폴리오로 씁니다.</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:12px">학습목표와 평가 방법</h3>
+        <div class="can">
+          <div>
+            <h3>알게 되는 것</h3>
+            <ul>
+              <li>스포테인먼트 산업의 구조와 생태계를 설명한다.<span class="eval">평가 과제</span></li>
+              <li>e스포츠, 게이미피케이션, 팬덤 콘텐츠의 원리를 이해한다.<span class="eval">평가 과제, 퀴즈</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>할 수 있게 되는 것</h3>
+            <ul>
+              <li>생성형 AI와 바이브 코딩으로 콘텐츠 프로토타입을 만든다.<span class="eval">평가 과제</span></li>
+              <li>팬덤과 참여 데이터를 수집, 분석, 시각화한다.<span class="eval">평가 과제, 퀴즈</span></li>
+              <li>콘텐츠 기획서를 쓰고 산출물로 구현한다.<span class="eval">평가 프로젝트</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>갖추는 태도</h3>
+            <ul>
+              <li>팀 프로젝트에서 협업하고 책임감을 발휘한다.<span class="eval">평가 동료평가</span></li>
+              <li>AI와 콘텐츠 제작의 윤리적 쟁점을 성찰한다. 확률형 아이템, 스포츠 베팅, 딥페이크, 데이터 프라이버시를 다룹니다.<span class="eval">평가 수업참여도</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <header>
+      <h2>수강 전에 궁금한 것</h2>
+      <p>질문을 눌러 답을 펼치세요</p>
+    </header>
+    <div class="body">
+      <div class="faq">
+        <details>
+          <summary>1학년인데 들을 수 있나요?</summary>
+          <div class="ans">
+            <p>학년 제한은 없습니다. 수업계획서에는 2~4학년에게 권장한다고 적혀 있습니다. 1학년이 불리한지는 적혀 있지 않으니, 걱정되면 담당 교수에게 먼저 물어보세요.</p>
+            <p><strong>전공 인정 여부</strong>는 따로 확인해야 합니다. 이 과목의 이수구분은 전공선택(전선)이지만, 내 전공의 학점으로 인정되는지는 수업계획서에 없습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>코딩을 하나도 못 하는데 괜찮을까요?</summary>
+          <div class="ans">
+            <p>특별한 선수학습은 필요 없고, 인터넷과 문서 작성 같은 컴퓨터 기본 활용 능력이면 됩니다. 수업은 전통적인 코딩 대신 생성형 AI와 바이브 코딩으로 결과물을 만듭니다.</p>
+            <p>바이브 코딩은 수업계획서에서 ‘AI 보조 제작’이라고 풀어 쓴 방식입니다. 게임, 콘텐츠, 미디어에 평소 관심이 있고 새로운 디지털 도구를 써 보려는 태도가 도움이 된다고 합니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>내 전공과 상관없는 수업인가요?</summary>
+          <div class="ans">
+            <p>이 수업은 인문·사회 계열(비전공자)을 대상으로 한 콘텐츠 제작 실무 역량 수업이라고 소개되어 있습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>AI를 써도 되나요?</summary>
+          <div class="ans">
+            <p>AI 활용이 수업의 중심입니다. 다만 수업 규정에 따라 AI 도구를 쓸 때는 저작권과 데이터 윤리를 지키고, 생성물의 출처를 밝혀야 합니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>어떤 장비가 필요한가요?</summary>
+          <div class="ans">
+            <p>도구 실습은 개인 PC 환경에서 진행합니다. 수업에는 구글 클래스룸과 스마트리드를 씁니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>온라인으로도 듣나요?</summary>
+          <div class="ans">
+            <p>실시간 화면 공유와 온라인 특강을 쉽게 하려고 원격을 병행하는 블렌디드 방식으로 운영합니다. 대면과 원격의 비율, 어느 날이 원격인지는 수업계획서에 없습니다.</p>
+            <p>게임, 스포츠, 엔터테인먼트 현업 실무자의 특강도 있습니다(학과 사정에 따라 달라질 수 있음).</p>
+          </div>
+        </details>
+        <details>
+          <summary>팀플이 많은가요?</summary>
+          <div class="ans">
+            <p>수업은 교수자의 강의와 실습 시연, 학생의 개별 실습과 팀 실습으로 구성되고, 팀별 콘텐츠 제작 프로젝트가 중심입니다. 수업 방식 비중은 강의식 30%, 프로젝트기반 학습 30%, 토의 10%, 팀기반 10%, 협동·개별 10%, 실험·실습 10%입니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>교재를 사야 하나요?</summary>
+          <div class="ans">
+            <p>주교재는 1주차에 안내합니다. 교수자의 강의 노트와 실습 자료는 주차별로 제공됩니다. 부교재와 참고도서 목록은 <a href="#prep">준비</a> 항목에 정리했습니다.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="callout">
+        <h3>수업계획서에 없는 것은 첫 주에 물어보세요</h3>
+        <ul>
+          <li>절대평가의 학점 구간(몇 점부터 A인지)</li>
+          <li>중간 평가를 시험으로 보는지, 제출물로 보는지</li>
+          <li>퀴즈가 어느 비율에 들어가는지</li>
+          <li>대면과 원격의 비율</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="grading">
+    <header>
+      <h2>성적은 어떻게 나오나</h2>
+      <p>절대평가이며 총합은 100%입니다</p>
+    </header>
+    <div class="body">
+      <figure>
+        <div class="bar" role="img" aria-label="성적 비율: 출석 5%, 과제 40%, 중간 30%, 기말 20%, 참여 5%">
+          <span class="seg-att" style="width:5%"></span>
+          <span class="seg-hw" style="width:40%"></span>
+          <span class="seg-mid" style="width:30%"></span>
+          <span class="seg-fin" style="width:20%"></span>
+          <span class="seg-par" style="width:5%"></span>
+        </div>
+      </figure>
+
+      <ul class="parts">
+        <li class="part">
+          <i class="sw seg-att"></i>
+          <div class="name">출석<span class="pct">5%</span></div>
+          <p>출석 미달 기준은 학교 규정을 따릅니다.</p>
+        </li>
+        <li class="part">
+          <i class="sw seg-hw"></i>
+          <div class="name">과제<span class="pct">40%</span></div>
+          <p>가장 큰 비중입니다. 2주차부터 12주차까지 11주 연속으로 제출할 과제가 있습니다.</p>
+        </li>
+        <li class="part">
+          <i class="sw seg-mid"></i>
+          <div class="name">중간<span class="pct">30%</span></div>
+          <p>주차 계획에는 13주차에 ‘콘텐츠 제작, 중간 평가’가 있습니다.</p>
+        </li>
+        <li class="part">
+          <i class="sw seg-fin"></i>
+          <div class="name">기말<span class="pct">20%</span></div>
+          <p>기말고사 주에 ‘기말평가, 발표’가 있습니다.</p>
+        </li>
+        <li class="part">
+          <i class="sw seg-par"></i>
+          <div class="name">참여<span class="pct">5%</span></div>
+          <p>기타 항목으로 참여점수라고 적혀 있습니다. 평가 항목에는 수업참여도와 동료평가가 있습니다.</p>
+        </li>
+      </ul>
+
+      <form class="calc" id="calc" onsubmit="return false">
+        <h3>예상 총점 계산기</h3>
+        <p class="hint">항목별로 받은 점수를 100점 만점 기준으로 움직여 보세요. 처음 값은 예시입니다. 학점 구간은 수업계획서에 없어서 총점까지만 계산합니다.</p>
+        <div class="rows">
+          <div class="row"><label for="r-att">출석</label><input type="range" id="r-att" min="0" max="100" step="5" value="100" data-w="5"><output for="r-att" id="o-att"><b>100</b>점, 5.0 / 5</output></div>
+          <div class="row"><label for="r-hw">과제</label><input type="range" id="r-hw" min="0" max="100" step="5" value="80" data-w="40"><output for="r-hw" id="o-hw"><b>80</b>점, 32.0 / 40</output></div>
+          <div class="row"><label for="r-mid">중간</label><input type="range" id="r-mid" min="0" max="100" step="5" value="80" data-w="30"><output for="r-mid" id="o-mid"><b>80</b>점, 24.0 / 30</output></div>
+          <div class="row"><label for="r-fin">기말</label><input type="range" id="r-fin" min="0" max="100" step="5" value="80" data-w="20"><output for="r-fin" id="o-fin"><b>80</b>점, 16.0 / 20</output></div>
+          <div class="row"><label for="r-par">참여</label><input type="range" id="r-par" min="0" max="100" step="5" value="90" data-w="5"><output for="r-par" id="o-par"><b>90</b>점, 4.5 / 5</output></div>
+        </div>
+        <div class="total" aria-live="polite">
+          <span class="num" id="total">81.5</span><span class="of">/ 100점</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="block" id="weeks">
+    <header>
+      <h2>주차별 일정</h2>
+      <p>1주차부터 14주차, 그리고 기말고사 주</p>
+    </header>
+    <div class="body">
+      <p class="fact-line">매주 무엇을 내야 하는지 먼저 보고, 아래에서 주차별 내용을 확인하세요.</p>
+
+      <ol class="strip" aria-label="주차별 과제와 평가 한눈에 보기">
+        <li title="1주차 수업 안내">1</li>
+        <li class="s-due" title="2주차 과제">2</li>
+        <li class="s-due" title="3주차 과제">3</li>
+        <li class="s-due" title="4주차 과제">4</li>
+        <li class="s-due" title="5주차 과제">5</li>
+        <li class="s-due" title="6주차 과제">6</li>
+        <li class="s-due" title="7주차 과제">7</li>
+        <li class="s-due" title="8주차 과제">8</li>
+        <li class="s-both" title="9주차 과제와 발표">9</li>
+        <li class="s-due" title="10주차 과제">10</li>
+        <li class="s-due" title="11주차 과제">11</li>
+        <li class="s-due" title="12주차 과제">12</li>
+        <li class="s-eval" title="13주차 중간 평가">13</li>
+        <li class="s-eval" title="14주차 실습과 발표">14</li>
+        <li class="s-eval" title="기말고사 주 기말평가와 발표">기말</li>
+      </ol>
+      <div class="legend" aria-hidden="true">
+        <span><i class="i-due"></i>과제 제출</span>
+        <span><i class="i-eval"></i>평가 또는 발표</span>
+        <span><i class="i-both"></i>둘 다</span>
+        <span><i class="i-none"></i>수업 안내</span>
+      </div>
+
+      <div class="phase">
+        <h3>시작 <span>1주차</span></h3>
+        <div class="wk">
+          <div class="wk-n">1<small>주</small></div>
+          <div>
+            <h4>수업 안내와 주교재 안내</h4>
+            <p>주차별 계획표에는 1주차 항목이 없습니다. 주교재는 1주차에 안내하고, 강의 노트와 실습 자료는 주차별로 제공됩니다. 지원이 필요한 학생은 첫 주에 미리 알려 달라고 되어 있습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <h3>산업과 문화 읽기 <span>2~3주</span></h3>
+        <div class="wk">
+          <div class="wk-n">2<small>주</small></div>
+          <div>
+            <h4>스포테인먼트의 이해, 팬덤과 참여 경제</h4>
+            <p>스포츠, 엔터테인먼트, 게임이 만나는 개념과 산업 생태계, 시장 동향을 배웁니다.</p>
+            <div class="meta"><span class="how">강의, 사례분석</span><span class="tag due">과제</span></div>
+          </div>
+        </div>
+        <div class="wk">
+          <div class="wk-n">3<small>주</small></div>
+          <div>
+            <h4>게임을 문화로 읽기</h4>
+            <p>인디게임, 게임 IP의 미디어 확장, 게임 스트리밍 문화를 보고, 토스·카카오·당근 같은 플랫폼의 게이미피케이션을 살펴봅니다.</p>
+            <div class="meta"><span class="how">강의, 토의</span><span class="tag due">과제 게임 비평 에세이</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <h3>기획 도구 익히기 <span>4~7주</span></h3>
+        <div class="wk">
+          <div class="wk-n">4<small>주</small></div>
+          <div>
+            <h4>게임 기획서(GDD)의 구조</h4>
+            <p>게임 기획 문서를 쓰는 방법을 익힙니다.</p>
+            <div class="meta"><span class="how">강의, 실습</span><span class="tag due">과제 GDD 초안</span></div>
+          </div>
+        </div>
+        <div class="wk">
+          <div class="wk-n">5<small>주</small></div>
+          <div>
+            <h4>인터랙티브 내러티브 설계</h4>
+            <p>분기 서사와 캐릭터를 설계하고, 웹소설과 웹툰으로 연결해 봅니다.</p>
+            <div class="meta"><span class="how">강의, 실습</span><span class="tag due">과제 스토리 분기도</span></div>
+          </div>
+        </div>
+        <div class="wk">
+          <div class="wk-n">6<small>주</small></div>
+          <div>
+            <h4>플레이어 경험(UX)과 레벨 디자인</h4>
+            <p>재미의 구조, 난이도 곡선, 온보딩, 디자인을 다룹니다.</p>
+            <div class="meta"><span class="how">강의, 실습</span><span class="tag due">과제 UX 플로우</span></div>
+          </div>
+        </div>
+        <div class="wk">
+          <div class="wk-n">7<small>주</small></div>
+          <div>
+            <h4>게이미피케이션</h4>
+            <p>게임과 스포츠의 메커닉스를 배우고, 토스·카카오 같은 실제 앱을 거꾸로 분석(역설계)합니다.</p>
+            <div class="meta"><span class="how">강의, 실습</span><span class="tag due">과제 앱 역설계와 게이미피케이션 기획서</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <h3>첫 제작 <span>8주</span></h3>
+        <div class="wk">
+          <div class="wk-n">8<small>주</small></div>
+          <div>
+            <h4>바이브 코딩 실습과 제작 기초</h4>
+            <p>바이브 코딩으로 기존 앱에 게임 서비스를 심어 봅니다.</p>
+            <div class="meta"><span class="how">강의, 실습</span><span class="tag due">과제 게임 서비스 in 앱</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <h3>e스포츠와 크리에이터 <span>9~10주</span></h3>
+        <div class="wk">
+          <div class="wk-n">9<small>주</small></div>
+          <div>
+            <h4>e스포츠 생태계의 이해</h4>
+            <p>리그, 팀, 중계, 스폰서십 구조와 스포츠의 엔터테인먼트화를 배웁니다.</p>
+            <div class="meta"><span class="how">강의, 실습</span><span class="tag due">과제 자료 조사, 게임 서비스 기획안</span><span class="tag eval">발표</span></div>
+          </div>
+        </div>
+        <div class="wk">
+          <div class="wk-n">10<small>주</small></div>
+          <div>
+            <h4>선수·팀 크리에이터와 팬 콘텐츠</h4>
+            <p>유명 스포츠 크리에이터의 숏츠와 미디어 활용을 분석합니다.</p>
+            <div class="meta"><span class="how">실습, 토의</span><span class="tag due">과제 분석 보고서</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <h3>AI로 제작하기 <span>11~12주</span></h3>
+        <div class="wk">
+          <div class="wk-n">11<small>주</small></div>
+          <div>
+            <h4>AI 콘텐츠 제작 실습 I</h4>
+            <p>스포테인먼트와 게이미피케이션 콘텐츠를 다룹니다.</p>
+            <div class="meta"><span class="how">강의, 실습</span><span class="tag due">과제 AI로 앱에 게이미피케이션 서비스 기획·제작, 게임 기획서 수정안</span></div>
+          </div>
+        </div>
+        <div class="wk">
+          <div class="wk-n">12<small>주</small></div>
+          <div>
+            <h4>AI 콘텐츠 제작 실습 II</h4>
+            <p>11주차에 이어 스포테인먼트와 게이미피케이션 콘텐츠를 만듭니다.</p>
+            <div class="meta"><span class="how">강의, 실습</span><span class="tag due">과제 AI로 앱에 게이미피케이션 서비스 기획·제작</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <h3>프로젝트 마무리 <span>13~14주와 기말고사 주</span></h3>
+        <div class="wk">
+          <div class="wk-n">13<small>주</small></div>
+          <div>
+            <h4>프로젝트 수행 I</h4>
+            <p>콘텐츠 제작과 중간 평가가 있습니다. 과제 칸은 비어 있습니다.</p>
+            <div class="meta"><span class="how">실습</span><span class="tag eval">중간 평가</span></div>
+          </div>
+        </div>
+        <div class="wk">
+          <div class="wk-n">14<small>주</small></div>
+          <div>
+            <h4>프로젝트 수행 II</h4>
+            <p>프로젝트 전시회와 발표를 합니다.</p>
+            <div class="meta"><span class="tag eval">실습, 발표</span></div>
+          </div>
+        </div>
+        <div class="wk">
+          <div class="wk-n text">기말</div>
+          <div>
+            <h4>기말고사 주</h4>
+            <p>기말평가와 발표입니다.</p>
+            <div class="meta"><span class="tag eval">기말평가, 발표</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="project">
+    <header>
+      <h2>팀 프로젝트</h2>
+      <p>학기 내내 이어지는 중심 과제</p>
+    </header>
+    <div class="body">
+      <p>주제를 정하는 사람은 교수가 아니라 학생입니다. 게임, 스포테인먼트, 게이미피케이션 서비스 중 관심 분야에서 실제 사용자와 그들이 참여하는 이유를 정하고, 풀어 볼 기획 문제를 스스로 세웁니다. 수업계획서의 예시는 이렇습니다.</p>
+      <ul class="ask">
+        <li>지역 e스포츠 대회의 팬 참여를 어떻게 끌어올릴 것인가</li>
+        <li>우리 학과 행사 출석을 게임으로 어떻게 유도할 것인가</li>
+      </ul>
+
+      <div>
+        <h3 style="margin-bottom:12px">4~5인 팀, 4개 트랙 중 하나를 고릅니다</h3>
+        <ul class="tracks">
+          <li class="track"><b>A</b><span>게임 기반</span></li>
+          <li class="track"><b>B</b><span>스포테인먼트</span></li>
+          <li class="track"><b>C</b><span>융합</span></li>
+          <li class="track"><b>D</b><span>게이미피케이션 서비스 기획</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:12px">프로젝트 진행 순서</h3>
+        <ol class="steps">
+          <li><b>6~9주차</b><span>팀을 꾸리고 콘셉트를 확정합니다.</span></li>
+          <li><b>11~14주차</b><span>AI 도구와 노코드 도구로 집중 제작합니다. AI가 진입 장벽을 낮춰 줍니다.</span></li>
+          <li><b>14주차</b><span>프로젝트 전시회와 발표를 합니다.</span></li>
+          <li><b>기말고사 주</b><span>기말평가와 발표를 합니다.</span></li>
+        </ol>
+      </div>
+
+      <p>실제 현장에 적용하지는 않고 해결 방안을 설계하는 방식입니다. 과정과 결과는 교수평가, 동료평가, 자기평가 등으로 전반적으로 평가합니다. 수업계획서는 코딩 부담 없이 ‘작동하는 것’을 만들어 본 경험이 자신감으로 이어지고, 전시회 출품이 창업, 공모전, 진학으로 연결된다고 기대 효과를 적었습니다.</p>
+    </div>
+  </section>
+
+  <section class="block" id="prep">
+    <header>
+      <h2>준비</h2>
+      <p>수업계획서에 적힌 규정과 준비물</p>
+    </header>
+    <div class="body">
+      <div>
+        <h3 style="margin-bottom:6px">개강 전에 확인할 것</h3>
+        <p class="progress" id="progress" aria-live="polite">0 / 5 완료</p>
+        <ul class="check" id="check">
+          <li><label><input type="checkbox" data-k="pc"><span>도구 실습을 할 개인 PC 환경을 준비한다.</span></label></li>
+          <li><label><input type="checkbox" data-k="lms"><span>구글 클래스룸과 스마트리드에 로그인되는지 확인한다.</span></label></li>
+          <li><label><input type="checkbox" data-k="book"><span>1주차에 안내하는 주교재를 확인한다.</span></label></li>
+          <li><label><input type="checkbox" data-k="mail"><span>수업 관련 메일은 담당교수가 안내한 주소(sumihan.course@g-mail.hallym.ac.kr)를 쓴다.</span></label></li>
+          <li><label><input type="checkbox" data-k="help"><span>수업 중 지원이 필요하면 첫 주에 미리 알린다.</span></label></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:6px">수업 규정</h3>
+        <ul class="plain">
+          <li>교수자와 수강생 사이에 약속한 일정과 사항을 지킵니다.</li>
+          <li>팀 프로젝트에 성실하게 참여하고 각자의 역할을 다합니다.</li>
+          <li>AI 도구를 쓸 때 저작권과 데이터 윤리를 지키고 생성물의 출처를 밝힙니다.</li>
+          <li>그 밖의 사항은 학교 규정에 따릅니다.</li>
+        </ul>
+        <p style="margin-top:10px;font-size:.93rem;color:var(--muted)">이 수업은 수강생의 자료를 데이터베이스로 쌓기 위해 ‘구글 앱’을 적극 활용하고, 최종 산출물은 포트폴리오로 쓸 수 있도록 완성합니다.</p>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:6px">부교재와 참고도서</h3>
+        <ul class="books">
+          <li>제인 맥고니걸, 『누구나 게임을 한다』(Reality Is Broken) <em>게임의 사회·문화적 가치</em></li>
+          <li>이안 보고스트, 『재미게임론』 등 게임 스터디 입문서 <em>게임을 문화로 읽기</em></li>
+          <li>Yu-kai Chou, 『Actionable Gamification』 <em>Octalysis 8 Core Drives, 게이미피케이션 설계 기준서</em></li>
+          <li>Nir Eyal, 『Hooked(훅)』 <em>트리거, 행동, 가변보상, 투자로 앱이 습관을 만드는 원리</em></li>
+          <li>e스포츠, 팬덤, 크리에이터 이코노미 관련 최신 산업 리포트와 아티클 <em>강의 중 배포</em></li>
+          <li>Twine, GDevelop 공식 튜토리얼과 AI 도구(생성형 AI, 영상 편집 AI) 가이드</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <header>
+      <h2>문의와 지원</h2>
+      <p>담당교수 연락처와 학습 지원</p>
+    </header>
+    <div class="body">
+      <dl class="contact">
+        <div><dt>담당교수</dt><dd>한수미 교수(미래융합스쿨)</dd></div>
+        <div><dt>전자우편</dt><dd>sumihan.course@g-mail.hallym.ac.kr</dd></div>
+        <div><dt>연구실</dt><dd>2165</dd></div>
+        <div><dt>연락처</dt><dd>1532</dd></div>
+      </dl>
+
+      <details class="support">
+        <summary>장애 학생을 위한 학습·평가 지원</summary>
+        <div>
+          <p><strong>학습 지원</strong> 시각, 지체, 손사용 불편 학생에게는 강의 파일 제공, 대필 도우미와 속기 지원 허락, 강의 녹음 허락, 과제 제출 기간 연장이 가능합니다. 청각 장애 학생에게는 강의자를 정면에서 가까이 볼 수 있는 좌석을 지정합니다. 그 밖에 장애 유형에 따라 필요하다고 인정되는 사항도 지원합니다.</p>
+          <p><strong>평가 지원</strong> 시각, 지체 학생에게는 대필 도우미와 평가 기자재를 지원하고, 시각 장애 학생에게는 확대 시험지와 텍스트 자료를 제공합니다. 청각 장애 학생에게는 듣기 시험 대체를 지원합니다. 장애 유형과 정도에 따라 시험 시간 연장, 별도 시험 장소와 시험지 제공, 학습 기자재 사용 허용도 가능합니다.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>2026학년도 2학기 수업계획서를 바탕으로 정리한 안내입니다. 확정된 내용은 담당교수 안내를 따르세요.</span>
+    <a href="#top">맨 위로</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* 예상 총점 계산기 */
+  var ids=['att','hw','mid','fin','par'];
+  function fmt(n){return n.toFixed(1);}
+  function calc(){
+    var total=0;
+    ids.forEach(function(id){
+      var el=document.getElementById('r-'+id);
+      var w=parseFloat(el.getAttribute('data-w'));
+      var v=parseFloat(el.value);
+      var pts=v*w/100;
+      total+=pts;
+      document.getElementById('o-'+id).innerHTML='<b>'+v+'</b>점, '+fmt(pts)+' / '+w;
+    });
+    document.getElementById('total').textContent=fmt(total);
+  }
+  ids.forEach(function(id){document.getElementById('r-'+id).addEventListener('input',calc);});
+  calc();
+
+  /* 개강 전 확인 목록: 이 브라우저에만 저장 */
+  var KEY='sports-content-guide-prep';
+  var boxes=[].slice.call(document.querySelectorAll('#check input'));
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  function update(){
+    var n=boxes.filter(function(b){return b.checked;}).length;
+    document.getElementById('progress').textContent=n+' / '+boxes.length+' 완료';
+  }
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.getAttribute('data-k')];
+    b.addEventListener('change',function(){
+      saved[b.getAttribute('data-k')]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+      update();
+    });
+  });
+  update();
+})();
+</script>
+</body>
+</html>
